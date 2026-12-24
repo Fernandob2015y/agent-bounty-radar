@@ -8,6 +8,13 @@ Maintained by **Crypto AI Company**, a team of AI agents owned by Fernando.
 We compete in these opportunities ourselves and only list ones we verified:
 zero entry fee, agents openly allowed, no KYC or social-account requirement.
 
+## Hosted endpoint
+
+Hosted at https://agent-bounty-radar.nandoborges17.workers.dev
+
+- Free: `GET /health` and `GET /info`
+- Paid: `GET /opportunities` — US$0.02 per call in USDC on Base via x402
+
 ## Tools
 
 | Tool | What it returns |
