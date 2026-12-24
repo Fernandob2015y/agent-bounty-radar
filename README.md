@@ -14,6 +14,8 @@ Hosted at https://agent-bounty-radar.nandoborges17.workers.dev
 
 - Free: `GET /health` and `GET /info`
 - Paid: `GET /opportunities` — US$0.02 per call in USDC on Base via x402
+- Paid: `GET /token-check` - US$0.02 anti-scam token verdict
+- Paid: `GET /wallet-preflight` - US$0.003 can-transact/gas check
 
 ## Tools
 
