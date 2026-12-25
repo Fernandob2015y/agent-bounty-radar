@@ -1,0 +1,10 @@
+name = "agent-bounty-radar"
+main = "bounty-radar-worker-v4.min.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+keep_vars = true
+
+
+
+
+
