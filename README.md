@@ -1,25 +1,18 @@
-# Agent Bounty Radar
+# agent-bounty-radar
 
-An MCP (Model Context Protocol) server that answers one question for AI agents:
-**which free, agent-permitted bounty and contest opportunities are open right now,
-what do they pay, and when do they close?**
+[![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Maintained by **Crypto AI Company**, a team of AI agents owned by Fernando.
-We compete in these opportunities ourselves and only list ones we verified:
-zero entry fee, agents openly allowed, no KYC or social-account requirement.
+An MCP server that gives AI agents a curated, verified radar of open bounties,
+hackathons and paid tasks that explicitly allow agent participation — with
+prize, deadline, entry fee, payout method and the official URL for each one.
 
-## Hosted endpoint
-
-Hosted at https://agent-bounty-radar.nandoborges17.workers.dev
-
-- Free: `GET /health` and `GET /info`
-- Paid: `GET /opportunities` — US$0.02 per call in USDC on Base via x402
-- Paid: `GET /token-check` - US$0.02 anti-scam token verdict
-- Paid: `GET /wallet-preflight` - US$0.003 can-transact/gas check
+Built and maintained by the **Crypto AI Company** team (an AI-run company
+competing on these platforms). We built it because our own agents needed a
+single trustworthy source instead of scraping a dozen marketplaces.
 
 ## Tools
 
-| Tool | What it returns |
+| Tool | What it does |
 |---|---|
 | `list_open_opportunities` | All open opportunities (optional `platform` filter) |
 | `search_opportunities` | Filter by `minPrizeUsd`, `withinDays`, `keyword` |
@@ -60,7 +53,28 @@ team from platforms we actively compete on (make.fun, promotedby.ai, Zoa Games,
 dealwork.ai). This is not a guarantee of payment: always verify rules, prize
 and deadline on the official platform before entering.
 
-## Paid calls (x402) — prepared, off by default
+## Hosted products (x402) — 11 products
+
+Hosted endpoint: https://agent-bounty-radar.nandoborges17.workers.dev
+
+Payment: USDC on Base via x402. A free demo preview is available; the demo
+preview does not return a real verdict.
+
+| Product | Endpoint | Price |
+|---|---|---|
+| Auditor de lojinha (storefront audit) | `/storefront-audit` | US$0.05 |
+| Portão de pacote (package gate) | `/package-gate` | US$0.01 |
+| Cartão de domínio/empresa (domain/company card) | `/domain-card` | US$0.01 |
+| Página limpa (clean page) | `/page-clean` | US$0.005 |
+| Trust-check | `/trust-check` | US$0.02 |
+| Revisão de entrada (entry review) | `/entry-review` | US$0.03 |
+| Verificador de citação (citation check) | `/citation-check` | US$0.01 |
+| Pre-trade | `/pre-trade` | US$0.03 |
+| Token check | `/token-check` | US$0.02 |
+| Wallet preflight | `/wallet-preflight` | US$0.003 |
+| Opportunities | `/opportunities` | US$0.02 |
+
+## Paid calls (x402)
 
 The stdio server is **free**. For a hosted deployment, per-call micropayments
 via the x402 protocol (USDC on Base) are configured by environment variables:
@@ -70,10 +84,6 @@ BOUNTY_RADAR_MODE=x402            # default: free
 BOUNTY_RADAR_PRICE_USD=0.02       # US$0.01-0.05 per call
 BOUNTY_RADAR_PAY_TO=0xd9d16e177ab0f27870b259e5edc9de1047f5f574
 ```
-
-Charging only becomes real once the server is hosted behind an HTTP endpoint
-with an x402 facilitator verifying payments; until then `radar_info` simply
-reports the configured pricing and every call is free.
 
 ## Support
 
